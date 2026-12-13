@@ -21,7 +21,7 @@ This integration turns that off.
 | **Pre-update warning** | If an HA update this version hasn't been tested against is available, a Repairs warning says to wait. |
 | **Fail-safe** | On an untested HA version, the display patch turns itself off (stock naming, stored names untouched) and raises a Repairs notice. Snapshots and restore keep working. |
 
-Tested against Home Assistant **2026.10.4** and **2026.11.2** (registry schema 1.23 → 1.24).
+Tested against Home Assistant **2026.10.4**, **2026.11.2** and **2026.12.2** (registry schema 1.23 → 1.24; 2026.12 is still 1.24).
 
 ## Install (HACS)
 

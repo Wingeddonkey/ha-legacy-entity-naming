@@ -23,9 +23,13 @@ from typing import Any
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import DATA_ENTITY_PLATFORM
-from homeassistant.helpers.typing import UNDEFINED
 
 from .const import REGISTRY_MINOR_NEW_NAMING
+
+try:
+    from homeassistant.helpers.typing import Undefined
+except ImportError:  # HA 2026.11 and earlier
+    from homeassistant.helpers.typing import UNDEFINED as Undefined
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -94,7 +98,7 @@ class CorePatch:
         def async_get_legacy_friendly_name(
             hass: HomeAssistant,
             entry: er.RegistryEntry,
-            original_name: Any = UNDEFINED,
+            original_name: Any = Undefined,
         ) -> str:
             if is_enabled() and entry.name:
                 return entry.name

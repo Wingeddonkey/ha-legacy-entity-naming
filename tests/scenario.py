@@ -4,8 +4,8 @@ usage: python scenario.py <config_dir> <phase>
 phases:
   seed_shielded    (2026.10) set up integration + fixtures, keep shield armed
   seed_unshielded  (2026.10) same, then disarm shield (simulates no protection)
-  check_shielded   (2026.11) names must be untouched, patch + toggle + device rename
-  check_unshielded (2026.11) migration ran: detection + restore from snapshot & file
+  check_shielded   (2026.11+) names must be untouched, patch + toggle + device rename
+  check_unshielded (2026.11+) migration ran: detection + restore from snapshot & file
 """
 
 import asyncio
@@ -175,7 +175,7 @@ async def check_shielded(hass, cfg):
     # Pre-update warning
     issues = ir.async_get(hass)
     hass.states.async_set("update.home_assistant_core_update", "on",
-                          {"latest_version": "2026.12.0", "installed_version": HA_VERSION})
+                          {"latest_version": "2099.1.0", "installed_version": HA_VERSION})
     await hass.async_block_till_done()
     check(issues.async_get_issue(DOMAIN, "untested_update") is not None, "untested update warning raised")
     hass.states.async_set("update.home_assistant_core_update", "on",

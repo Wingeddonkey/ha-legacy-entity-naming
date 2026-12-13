@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "legacy_entity_naming"
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 # Entity registry schema minor versions (major stays 1).
 # 23 = HA 2026.10 and earlier (names stored exactly as typed).
@@ -12,7 +12,7 @@ REGISTRY_MINOR_LEGACY = 23
 REGISTRY_MINOR_NEW_NAMING = 24
 
 # HA releases this package has been checked against (year.month).
-TESTED_HA_RELEASES = ("2026.10", "2026.11")
+TESTED_HA_RELEASES = ("2026.10", "2026.11", "2026.12")
 
 FRONTEND_URL_BASE = f"/{DOMAIN}_static"
 FRONTEND_SCRIPT = "legacy-entity-naming.js"

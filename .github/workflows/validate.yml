@@ -37,7 +37,7 @@ jobs:
           args: check --select F,E9,B custom_components
 
   upgrade-test:
-    name: Real HA upgrade test (2026.10 -> 2026.11)
+    name: Real HA upgrade test (2026.10 -> 2026.11 and 2026.12)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,11 +45,12 @@ jobs:
       - name: Install Home Assistant versions
         run: |
           mkdir -p ~/lenha
-          for v in 2026.10.4 2026.11.2; do
+          for v in 2026.10.4 2026.11.2 2026.12.2; do
             uv venv -q -p 3.14 ~/lenha/ha-$v
             VIRTUAL_ENV=~/lenha/ha-$v uv pip install -q "homeassistant==$v" securetar
           done
           VIRTUAL_ENV=~/lenha/ha-2026.10.4 uv pip install -q home-assistant-frontend==20260930.5
           VIRTUAL_ENV=~/lenha/ha-2026.11.2 uv pip install -q home-assistant-frontend==20261028.6
+          VIRTUAL_ENV=~/lenha/ha-2026.12.2 uv pip install -q home-assistant-frontend==20261125.5
       - name: Run scenarios
         run: bash tests/run.sh "$PWD/custom_components/legacy_entity_naming"
